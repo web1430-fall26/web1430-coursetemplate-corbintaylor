@@ -8,6 +8,7 @@
   import SuccessView from './components/SuccessView.vue';
 
   const currentStep = ref(0);
+  const totalSteps = 4;
   const submitted = ref(false);
   const formData = reactive({
     name: '',
@@ -43,7 +44,20 @@
   }
 
   function handleSubmit() {
+    // Completes the form and increments the current step
     submitted.value = true;
+    ++currentStep.value;
+  }
+
+  function handleStartOver() {
+    // Restarts the form and resets the values
+    currentStep.value = 0;
+    formData.name = '';
+    formData.email = '';
+    formData.age = 0;
+    formData.session = '';
+    formData.meal = '';
+    submitted.value = false;
   }
 
 </script>
@@ -52,7 +66,10 @@
   <div class="form-container">
     <h1>Event Registration</h1>
 
-    <StepIndicator :step="currentStep" />
+    <StepIndicator 
+      v-if="!submitted"
+      :step="currentStep"
+      :total-steps="totalSteps" />
     <Step1 
       v-if="currentStep === 0" 
       @next="handleStep1Next" />
@@ -69,6 +86,9 @@
       :form-data="formData"
       @submit="handleSubmit"
       @back="handleBack" />
-    <SuccessView v-else-if="submitted" :form-data="formData" />
+    <SuccessView 
+      v-else-if="submitted" 
+      :form-data="formData"
+      @start-over="handleStartOver" />
   </div>
 </template>
