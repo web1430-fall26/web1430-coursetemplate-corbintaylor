@@ -1,9 +1,16 @@
 <script setup>
   import { ref, computed, nextTick } from 'vue';
 
-  const name = ref('');
-  const email = ref('');
-  const age = ref(0);
+  // Must be declared as a constant to use for initialization
+  const props = defineProps({
+    // Not required, so it can be null
+    formData: Object
+  });
+
+  // The ?. represents optional chaining. Returns undefined if a property does not exist
+  const name = ref(props.formData?.name ?? '');
+  const email = ref(props.formData?.email ?? '');
+  const age = ref(props.formData?.age ?? 0);
   const nameValid = ref(true);
   const emailValid = ref(true);
   const ageValid = ref(true);
@@ -22,7 +29,11 @@
   function handleNext() {
     // Wrapper function to handle both the validation and emit event
     if (validateFields()) {
-      emit('next', { name: name, email: email, age: age });
+      emit('next', { 
+        name: name.value, 
+        email: email.value, 
+        age: age.value 
+      });
     }
   }
 

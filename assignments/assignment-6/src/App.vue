@@ -1,5 +1,5 @@
 <script setup>
-  import { ref, reactive, computed } from 'vue';
+  import { ref, reactive } from 'vue';
   import StepIndicator from './components/StepIndicator.vue';
   import Step1 from './components/Step1.vue';
   import Step2 from './components/Step2.vue';
@@ -72,13 +72,16 @@
       :total-steps="totalSteps" />
     <Step1 
       v-if="currentStep === 0" 
+      :form-data="formData"
       @next="handleStep1Next" />
     <Step2 
-      v-else-if="currentStep === 1" 
+      v-else-if="currentStep === 1"
+      :stored-session="formData.session" 
       @next="handleStep2Next" 
       @back="handleBack"/>
     <Step3 
-      v-else-if="currentStep === 2" 
+      v-else-if="currentStep === 2"
+      :stored-meal="formData.meal" 
       @next="handleStep3Next" 
       @back="handleBack" />
     <ReviewStep 

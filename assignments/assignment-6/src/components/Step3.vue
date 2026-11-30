@@ -1,7 +1,11 @@
 <script setup>
   import { ref, nextTick } from 'vue';
 
-  const meal = ref('');
+  const prop = defineProps({
+    storedMeal: String
+  });
+
+  const meal = ref(prop?.storedMeal ?? '');
   const mealValid = ref(true);
 
   const emit = defineEmits(['next', 'back']);

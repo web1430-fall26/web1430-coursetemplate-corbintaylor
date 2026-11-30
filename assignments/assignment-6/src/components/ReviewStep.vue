@@ -1,5 +1,5 @@
 <script setup>
-  import { defineProps, nextTick } from 'vue';
+  import { nextTick } from 'vue';
 
   defineProps({
     formData: {

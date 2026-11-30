@@ -1,7 +1,11 @@
 <script setup>
   import { ref, nextTick } from 'vue';
 
-  const session = ref('');
+  const prop = defineProps({
+    storedSession: String
+  })
+
+  const session = ref(prop?.storedSession ??'');
   const sessionValid = ref(true);
 
   const emit = defineEmits(['next', 'back']);

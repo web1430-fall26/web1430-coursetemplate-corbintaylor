@@ -1,5 +1,5 @@
 <script setup>
-  import {defineProps } from 'vue';
+  import { nextTick } from 'vue';
 
   defineProps({
     formData: {
@@ -9,10 +9,17 @@
   });
 
   const emit = defineEmits(['start-over']);
+
+  async function handleLoadFocus() {
+    await nextTick();
+    document.getElementById('success-header').focus();
+  } 
+
+  handleLoadFocus();
 </script>
 
 <template>
-  <h2>Registration Successful!</h2>
+  <h2 id="success-header" tabindex="-1">Registration Successful!</h2>
 
   <p>{{ formData.name }} has been registered for the {{ formData.session.toLowerCase() }} session. 
      Thank you for registering!</p>
