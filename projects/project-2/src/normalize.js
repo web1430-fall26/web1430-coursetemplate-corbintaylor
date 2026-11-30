@@ -6,8 +6,8 @@ export function normalizeChapter(chapter) {
         reference: chapter.data.reference || 'No reference available.',
         content: chapter.data.content || 'No content available.',
         copyright: chapter.data.copyright || 'No copyright information available.',
-        next: chapter.data.next.id || null,
-        previous: chapter.data.previous.id || null
+        next: chapter.data.next?.id ?? null,
+        previous: chapter.data.previous?.id ?? null
     };
 }
 

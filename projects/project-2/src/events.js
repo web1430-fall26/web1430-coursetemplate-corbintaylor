@@ -3,7 +3,8 @@
 import { renderBookOptions, renderChapterOptions, showLoading, showError, 
          showEmpty, hideMessages, clearChapter, renderChapter } from './render.js';
 import { BOOK_FILTER, CHAPTER_FILTER, SEARCH_BTN, CHAPTER_ARTICLE, 
-         PREFERENCE_CONTROLS, RESET_BTN, DEFAULTS } from './const.js';
+         PREFERENCE_CONTROLS, RESET_BTN, DEFAULTS, NEXT_BTN,
+         PREVIOUS_BTN } from './const.js';
 import { fetchBooks, fetchChapter } from './api.js';
 import { normalizeBooks, normalizeChapter } from './normalize.js';
 import { loadPreferences, savePreferences, applyPreferences, 
@@ -12,6 +13,8 @@ import { loadPreferences, savePreferences, applyPreferences,
 const bookSelect = document.getElementById(BOOK_FILTER);
 const chapterSelect = document.getElementById(CHAPTER_FILTER);
 const searchBtn = document.getElementById(SEARCH_BTN);
+const nextBtn = document.getElementById(NEXT_BTN);
+const previousBtn = document.getElementById(PREVIOUS_BTN);
 
 export async function initBookSelect() {
     // Initializes the book select dropdown
@@ -48,12 +51,12 @@ export function handleChapterSelect(books) {
     });
 }
 
-async function handleChapterRequest(chapterRef, chapterNum) {
+async function handleChapterRequest(chapterId) {
     // Fetches and renders the chapter based on the filters
     showLoading();
 
     try {
-        const chapterData = await fetchChapter(`${chapterRef}.${chapterNum}`);
+        const chapterData = await fetchChapter(chapterId);
         const chapter = normalizeChapter(chapterData);
 
         if (chapter.content.length === 0) {
@@ -62,6 +65,7 @@ async function handleChapterRequest(chapterRef, chapterNum) {
         } else {
             hideMessages();
             renderChapter(chapter);
+            return chapter;
         }
     } catch (error) {
         showError(`There was an error loading the chapter: ${error}`);
@@ -70,12 +74,19 @@ async function handleChapterRequest(chapterRef, chapterNum) {
     }
 }
 
-export function handleChapterSearch(books) {
+export async function handleChapterSearch(books, chapterState) {
     // Renders an initial chapter and handles chapter searches
-    handleChapterRequest('GEN', 1);
+    chapterState.currentChapter = await handleChapterRequest('GEN.1');
 
-    searchBtn.addEventListener('click', () => {
-        handleChapterRequest(books[bookSelect.value].reference, chapterSelect.value);
+    searchBtn.addEventListener('click', async () => {
+        const chapter = await handleChapterRequest(
+            `${books[bookSelect.value].reference}.${chapterSelect.value}`
+        );
+
+        // Ensures that the chapter loaded correctly
+        if (chapter) {
+            chapterState.currentChapter = chapter;
+        }
     });
 }
 
@@ -112,5 +123,31 @@ export function handlePreferences() {
         savePreferences({...DEFAULTS});
         applyPreferences(DEFAULTS, chapterArticle);
         syncRadioButtons(DEFAULTS);
+    });
+}
+
+export async function handleNext(chapterState) {
+    // Fetches the next chapter when the next button is clicked and returns it
+    if (chapterState.currentChapter.next) {
+        nextBtn.addEventListener('click', async () => {
+        const chapter = await handleChapterRequest(chapterState.currentChapter.next);
+
+        if (chapter) {
+            chapterState.currentChapter = chapter;
+        }
+    });
+    } else {
+        nextBtn.disabled = true;
+    }  
+}
+
+export async function handlePrev(chapterState) {
+    // Fetches the previous chapter and updates the current chapter
+    previousBtn.addEventListener('click', async () => {
+        const chapter = await handleChapterRequest(chapterState.currentChapter.previous);
+
+        if (chapter) {
+            chapterState.currentChapter = chapter;
+        }
     });
 }

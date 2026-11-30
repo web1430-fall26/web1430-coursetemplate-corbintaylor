@@ -19,6 +19,8 @@ export const ERROR_MSG = 'error-msg';
 export const EMPTY_MSG = 'empty-msg';
 export const PREFERENCE_CONTROLS = 'preference-controls';
 export const RESET_BTN = 'reset-btn';
+export const NEXT_BTN = 'next-btn';
+export const PREVIOUS_BTN = 'previous-btn';
 
 // Preference constants
 export const DEFAULTS = {
