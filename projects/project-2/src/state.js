@@ -1,6 +1,6 @@
-// Manages the preferences and the localStorage data.
+// Manages the preferences and the last searched chapter.
 
-import { DEFAULTS, STORAGE_KEY } from './const.js';
+import { DEFAULTS, STORAGE_KEY, SESSION_KEY } from './const.js';
 import { showStorageWarning } from './render.js';
 
 export function loadPreferences() {
@@ -14,6 +14,17 @@ export function loadPreferences() {
     }
 }
 
+export function loadLastChapter() {
+    // Fetches the last chapter from sessionStorage or returns null
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    try {
+        return JSON.parse(raw);
+    } catch {
+        return null;
+    }
+}
+
 export function savePreferences(prefs) {
     // Saves the preferences using the STORAGE_KEY or displays a warning
     try {
@@ -21,7 +32,18 @@ export function savePreferences(prefs) {
     } catch {
         if (error.name === 'QuotaExceededError') {
             console.warn('localStorage is full. Preferences will not be saved in this session.');
-            showStorageWarning();
+            showStorageWarning('Your preferences will not be saved because the local storage is full. The preferences will reset on reload.');
+        }
+    }
+}
+
+export function saveLastChapter(chapter) {
+    try {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(chapter));
+    } catch {
+        if (error.name === 'QuotaExceededError') {
+            console.warn('sessionStorage is full. This chapter will not be saved on reload.');
+            showStorageWarning('This chapter will not be saved because the session storage is full. The chapter will reset on reload.');
         }
     }
 }

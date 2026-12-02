@@ -21,10 +21,7 @@
     <div id="preference-controls">
       <h2>Preferences</h2>
 
-      <p id="storage-warning" role="alert" hidden>
-        Your preferences could not be saved because the storage is full.
-        The preferences will reset on reload.
-      </p>
+      <p id="storage-warning" role="alert" hidden></p>
 
       <fieldset>
         <legend>Theme</legend>
@@ -52,8 +49,19 @@
     <div id="status-msg" aria-live="polite">
       <p id="loading-msg" hidden>Fetching information...</p>
       <p id="error-msg" hidden></p>
-      <p id="empty-msg" hidden>The chapter was not found.</p>
+      <p id="empty-msg" hidden>The requested chapter/books were not found.</p>
     </div>
+
+    <div id="chapter-details">
+      <button 
+        id="more-details-btn" 
+        aria-expanded="false" 
+        aria-controls="chapter-details-content">
+        Additional Details
+      </button>
+      <div id="chapter-details-content" aria-live="polite" hidden></div>
+    </div>
+    
 
     <div id="chapter-container" aria-live="polite">
       <article id="chapter-article"></article>

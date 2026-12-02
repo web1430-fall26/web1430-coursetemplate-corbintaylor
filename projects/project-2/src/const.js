@@ -21,8 +21,10 @@ export const PREFERENCE_CONTROLS = 'preference-controls';
 export const RESET_BTN = 'reset-btn';
 export const NEXT_BTN = 'next-btn';
 export const PREVIOUS_BTN = 'previous-btn';
+export const MORE_DETAILS_BTN = 'more-details-btn';
+export const CHAPTER_DETAILS_CONTENT = 'chapter-details-content';
 
-// Preference constants
+// Local and session storage constants
 export const DEFAULTS = {
     theme: 'light',
     fontSize: 'medium',
@@ -30,3 +32,4 @@ export const DEFAULTS = {
 }
 export const STORAGE_KEY = 'user-prefs';
 export const STORAGE_WARNING = 'storage-warning';
+export const SESSION_KEY = 'last-chapter';

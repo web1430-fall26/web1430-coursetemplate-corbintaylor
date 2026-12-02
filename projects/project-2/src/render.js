@@ -2,7 +2,7 @@
 
 import { BOOK_FILTER, CHAPTER_FILTER, CHAPTER_ARTICLE, CHAPTER_TITLE, 
          CHAPTER_CONTENT, CHAPTER_COPYRIGHT, LOADING_MSG, ERROR_MSG, 
-         EMPTY_MSG, STORAGE_WARNING } from './const.js';
+         EMPTY_MSG, STORAGE_WARNING, CHAPTER_DETAILS_CONTENT } from './const.js';
 
 const bookSelect = document.getElementById(BOOK_FILTER);
 const chapterSelect = document.getElementById(CHAPTER_FILTER);
@@ -11,6 +11,7 @@ const loadingMsg = document.getElementById(LOADING_MSG);
 const errorMsg = document.getElementById(ERROR_MSG);
 const emptyMsg = document.getElementById(EMPTY_MSG);
 const storageWarning = document.getElementById(STORAGE_WARNING);
+const chapterDetailsContent = document.getElementById(CHAPTER_DETAILS_CONTENT);
 
 export function renderBookOptions(books) {
     // Renders each of the book options using a normalized array of books
@@ -58,8 +59,11 @@ export function renderChapter(chapter) {
 export function showLoading() {
     // Shows the loading message and hides the other messages
     loadingMsg.hidden = false;
-    errorMsg.hidden = true;
-    emptyMsg.hidden = true;
+}
+
+export function hideLoading() {
+    // Hides the loading message
+    loadingMsg.hidden = true;
 }
 
 export function showError(message) {
@@ -67,15 +71,11 @@ export function showError(message) {
     errorMsg.textContent = message;
 
     errorMsg.hidden = false;
-    loadingMsg.hidden = true;
-    emptyMsg.hidden = true;
 }
 
 export function showEmpty() {
     // Shows the empty message and hides the others
     emptyMsg.hidden = false;
-    loadingMsg.hidden = true;
-    errorMsg.hidden = true;
 }
 
 export function hideMessages() {
@@ -90,8 +90,25 @@ export function clearChapter() {
     chapterArticle.textContent = '';
 }
 
-export function showStorageWarning() {
+export function showStorageWarning(message) {
+    // Sets and displays a storage warning message
     if (storageWarning) {
+        storageWarning.textContent = '';
+        storageWarning.textContent = message;
         storageWarning.hidden = false;
     }
+}
+
+export function renderChapterDetails(chapter) {
+    // Renders the chapter details to the chapter details content container
+    const chapterId = document.createElement('p');
+    chapterId.textContent = `Chapter ID: ${chapter.id}`;
+
+    const chapterVerses = document.createElement('p');
+    chapterVerses.textContent = `Total verses: ${chapter.numVerses}`;
+
+    const chapterCopyright = document.createElement('p');
+    chapterCopyright.textContent = `Copyright: ${chapter.copyright}`;
+
+    chapterDetailsContent.append(chapterId, chapterVerses, chapterCopyright);
 }

@@ -3,11 +3,13 @@
 export function normalizeChapter(chapter) {
     // Normalizes a chapter object provided by the API
     return {
+        id: chapter.data.id || 'ID unavailable',
         reference: chapter.data.reference || 'No reference available.',
         content: chapter.data.content || 'No content available.',
         copyright: chapter.data.copyright || 'No copyright information available.',
         next: chapter.data.next?.id ?? null,
-        previous: chapter.data.previous?.id ?? null
+        previous: chapter.data.previous?.id ?? null,
+        numVerses: chapter.data.verseCount || 'Verse count unavailable'
     };
 }
 

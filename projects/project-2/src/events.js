@@ -1,20 +1,23 @@
 // Handles the event functions and chapter requests.
 
 import { renderBookOptions, renderChapterOptions, showLoading, showError, 
-         showEmpty, hideMessages, clearChapter, renderChapter } from './render.js';
+         showEmpty, hideMessages, clearChapter, renderChapter, hideLoading,
+         renderChapterDetails } from './render.js';
 import { BOOK_FILTER, CHAPTER_FILTER, SEARCH_BTN, CHAPTER_ARTICLE, 
          PREFERENCE_CONTROLS, RESET_BTN, DEFAULTS, NEXT_BTN,
-         PREVIOUS_BTN } from './const.js';
+         PREVIOUS_BTN, MORE_DETAILS_BTN, CHAPTER_DETAILS_CONTENT } from './const.js';
 import { fetchBooks, fetchChapter } from './api.js';
 import { normalizeBooks, normalizeChapter } from './normalize.js';
 import { loadPreferences, savePreferences, applyPreferences, 
-         syncRadioButtons } from './state.js';
+         syncRadioButtons, loadLastChapter, saveLastChapter } from './state.js';
 
 const bookSelect = document.getElementById(BOOK_FILTER);
 const chapterSelect = document.getElementById(CHAPTER_FILTER);
 const searchBtn = document.getElementById(SEARCH_BTN);
 const nextBtn = document.getElementById(NEXT_BTN);
 const previousBtn = document.getElementById(PREVIOUS_BTN);
+const moreDetailsBtn = document.getElementById(MORE_DETAILS_BTN);
+const chapterDetailsContent = document.getElementById(CHAPTER_DETAILS_CONTENT);
 
 export async function initBookSelect() {
     // Initializes the book select dropdown
@@ -33,10 +36,12 @@ export async function initBookSelect() {
             return books;
         }
     } catch (error) {
-        showError(`There was an error loading the books: ${error}`);
+        showError(`A network error occurred. Please check your connection and try again. Error message: ${error.message}`);
         console.error(error);
         clearChapter();
-    } 
+    } finally {
+        hideLoading();
+    }
 }
 
 export function handleChapterSelect(books) {
@@ -62,21 +67,40 @@ async function handleChapterRequest(chapterId) {
         if (chapter.content.length === 0) {
             showEmpty();
             clearChapter();
+            moreDetailsBtn.hidden = true;
         } else {
             hideMessages();
             renderChapter(chapter);
+            renderChapterDetails(chapter);
+            moreDetailsBtn.hidden = false;
             return chapter;
         }
     } catch (error) {
-        showError(`There was an error loading the chapter: ${error}`);
+        showError(`A network error occurred. Please check your connection and try again. Error message: ${error.message}`);
         console.error(error);
         clearChapter();
+        moreDetailsBtn.hidden = true;
+    } finally {
+        hideLoading();
     }
 }
 
 export async function handleChapterSearch(books, chapterState) {
     // Renders an initial chapter and handles chapter searches
-    chapterState.currentChapter = await handleChapterRequest('GEN.1');
+    showLoading();
+
+    chapterState.currentChapter = loadLastChapter();
+
+    if (chapterState.currentChapter) {
+        renderChapter(chapterState.currentChapter);
+        renderChapterDetails(chapterState.currentChapter);
+        moreDetailsBtn.hidden = false;
+    } else {
+        chapterState.currentChapter = await handleChapterRequest('GEN.1');
+        saveLastChapter(chapterState.currentChapter);
+    }
+
+    hideLoading();
 
     searchBtn.addEventListener('click', async () => {
         const chapter = await handleChapterRequest(
@@ -86,6 +110,7 @@ export async function handleChapterSearch(books, chapterState) {
         // Ensures that the chapter loaded correctly
         if (chapter) {
             chapterState.currentChapter = chapter;
+            saveLastChapter(chapter);
         }
 
         checkNullChapters(chapterState);
@@ -168,4 +193,11 @@ function checkNullChapters(chapterState) {
     } else {
         previousBtn.disabled = false;
     }
+}
+
+export function handleMoreDetails() {
+    // Allows the chapter details to be seen when the more details button is clicked
+    moreDetailsBtn.addEventListener('click', () => {
+        chapterDetailsContent.hidden = !chapterDetailsContent.hidden;
+    });
 }

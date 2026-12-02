@@ -12,8 +12,18 @@ export async function fetchChapter(chapterId) {
         }
     });
 
+    
+    // Handles specific HTTP error codes 
+    if (response.status === 404) {
+        throw new Error(`The chapter was not found. HTTP error 404: Resource not found.`);
+    }
+
+    if (response.status === 500) {
+        throw new Error(`The server encountered an internal error. HTTP error 500: Internal server error.`);
+    }
+
     if (!response.ok) {
-        throw new Error(`Error fetching chapter: ${response.status}`);
+        throw new Error(`HTTP error fetching chapter: ${response.status}`);
     }
 
     return response.json();
@@ -26,9 +36,17 @@ export async function fetchBooks() {
             'api-key': API_KEY
         }
     });
+    
+    if (response.status === 404) {
+        throw new Error(`The books of the Bible were not found. HTTP error 404: Resource not found.`);
+    }
+
+    if (response.status === 500) {
+        throw new Error(`The server encountered an internal error. HTTP error 500: Internal server error.`);
+    }
 
     if (!response.ok) {
-        throw new Error(`Error fetching books: ${response.status}`);
+        throw new Error(`HTTP error fetching the books of the Bible: ${response.status}`);
     }
 
     return response.json();
