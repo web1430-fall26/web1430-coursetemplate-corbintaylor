@@ -12,7 +12,6 @@ export async function fetchChapter(chapterId) {
         }
     });
 
-    
     // Handles specific HTTP error codes 
     if (response.status === 404) {
         throw new Error(`The chapter was not found. HTTP error 404: Resource not found.`);
