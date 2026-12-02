@@ -1,8 +1,8 @@
 // Renders the books and chapter to the DOM and includes fetch status messages.
 
-import { BOOK_FILTER, CHAPTER_FILTER, CHAPTER_CONTAINER, CHAPTER_ARTICLE, 
-         CHAPTER_TITLE, CHAPTER_CONTENT, CHAPTER_COPYRIGHT, LOADING_MSG,
-         ERROR_MSG, EMPTY_MSG, STORAGE_WARNING } from './const.js';
+import { BOOK_FILTER, CHAPTER_FILTER, CHAPTER_ARTICLE, CHAPTER_TITLE, 
+         CHAPTER_CONTENT, CHAPTER_COPYRIGHT, LOADING_MSG, ERROR_MSG, 
+         EMPTY_MSG, STORAGE_WARNING } from './const.js';
 
 const bookSelect = document.getElementById(BOOK_FILTER);
 const chapterSelect = document.getElementById(CHAPTER_FILTER);

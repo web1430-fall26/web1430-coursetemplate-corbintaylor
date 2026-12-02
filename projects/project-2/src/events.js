@@ -87,6 +87,8 @@ export async function handleChapterSearch(books, chapterState) {
         if (chapter) {
             chapterState.currentChapter = chapter;
         }
+
+        checkNullChapters(chapterState);
     });
 }
 
@@ -128,17 +130,15 @@ export function handlePreferences() {
 
 export async function handleNext(chapterState) {
     // Fetches the next chapter when the next button is clicked and returns it
-    if (chapterState.currentChapter.next) {
-        nextBtn.addEventListener('click', async () => {
+    nextBtn.addEventListener('click', async () => {
         const chapter = await handleChapterRequest(chapterState.currentChapter.next);
 
         if (chapter) {
             chapterState.currentChapter = chapter;
         }
+
+        checkNullChapters(chapterState);
     });
-    } else {
-        nextBtn.disabled = true;
-    }  
 }
 
 export async function handlePrev(chapterState) {
@@ -149,5 +149,23 @@ export async function handlePrev(chapterState) {
         if (chapter) {
             chapterState.currentChapter = chapter;
         }
+
+        checkNullChapters(chapterState);
     });
+}
+
+function checkNullChapters(chapterState) {
+    // Disables the next button if the next chapter is null
+    if (!chapterState.currentChapter.next) {
+        nextBtn.disabled = true;
+    } else {
+        nextBtn.disabled = false;
+    }
+
+    // Disables the previous button if the previous chapter is null
+    if (!chapterState.currentChapter.previous) {
+        previousBtn.disabled = true;
+    } else {
+        previousBtn.disabled = false;
+    }
 }

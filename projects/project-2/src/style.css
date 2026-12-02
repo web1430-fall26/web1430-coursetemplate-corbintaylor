@@ -75,3 +75,18 @@
 #empty-msg {
     color: var(--color-empty);
 }
+
+/* General format */
+body {
+    padding-left: 5%;
+    padding-right: 5%;
+    padding-top: 5%;
+    padding-bottom: 5%;
+}
+
+@media (min-width: 600px) {
+    body {
+        padding-left: 15%;
+        padding-right: 15%;
+    }
+}
