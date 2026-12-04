@@ -49,11 +49,13 @@ export function renderChapter(chapter) {
     chapterContent.classList.add(CHAPTER_CONTENT);
     chapterContent.textContent = chapter.content;
 
+    const lineBreak = document.createElement('br');
+
     const chapterCopyright = document.createElement('p');
     chapterCopyright.classList.add(CHAPTER_COPYRIGHT);
     chapterCopyright.textContent = chapter.copyright;
 
-    chapterArticle.append(chapterTitle, chapterContent, chapterCopyright);
+    chapterArticle.append(chapterTitle, chapterContent, lineBreak, chapterCopyright);
 }
 
 export function showLoading() {
@@ -106,11 +108,15 @@ export function renderChapterDetails(chapter) {
     const chapterId = document.createElement('p');
     chapterId.textContent = `Chapter ID: ${chapter.id}`;
 
+    const lineBreakOne = document.createElement('br');
+
     const chapterVerses = document.createElement('p');
     chapterVerses.textContent = `Total verses: ${chapter.numVerses}`;
+
+    const lineBreakTwo = document.createElement('br');
 
     const chapterCopyright = document.createElement('p');
     chapterCopyright.textContent = `Copyright: ${chapter.copyright}`;
 
-    chapterDetailsContent.append(chapterId, chapterVerses, chapterCopyright);
+    chapterDetailsContent.append(chapterId, lineBreakOne, chapterVerses, lineBreakTwo, chapterCopyright);
 }

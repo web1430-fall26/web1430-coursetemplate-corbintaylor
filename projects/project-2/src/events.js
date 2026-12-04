@@ -200,5 +200,6 @@ export function handleMoreDetails() {
     moreDetailsBtn.addEventListener('click', () => {
         chapterDetailsContent.hidden = !chapterDetailsContent.hidden;
         moreDetailsBtn.setAttribute('aria-expanded', String(!chapterDetailsContent.hidden));
+        chapterDetailsContent.focus();
     });
 }

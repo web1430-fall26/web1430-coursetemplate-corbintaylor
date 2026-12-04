@@ -15,6 +15,7 @@
 
     --font-light: #f6f6f6;
     --font-dark: #161616;
+    --font-color-disabled: #3e3e3e;
 
     --font-sm: 15px;
     --font-md: 20px;
@@ -24,10 +25,16 @@
     --color-error: #8f1414;
     --color-empty: #d1700f;
     --color-btn: #93a2f8;
+    --color-btn-disabled: #ccd3f7;
+    --color-btn-active: #778af9;
+    --color-details-bg: #d5d5d5;
+    --color-focus: #fb8a09;
 
     --space-sm: 5px;
     --space-md: 10px;
     --space-lg: 15px;
+
+    --focus-ring-size: 2px;
 
     --border-radius: 3px;
 }
@@ -104,8 +111,43 @@ button {
     margin: var(--space-sm);
 }
 
+button:disabled {
+    background-color: var(--color-btn-disabled);
+    color: var(--font-color-disabled);
+}
+
+button:active {
+    background-color: var(--color-btn-active);
+}
+
 fieldset {
     padding: var(--space-sm);
+    border-radius: var(--border-radius);
+}
+
+#chapter-details-content {
+    padding: var(--space-sm);
+    border-radius: var(--border-radius);
+    background-color: var(--color-details-bg);
+    margin-top: var(--space-sm);
+    margin-bottom: var(--space-sm);
+}
+
+#chapter-details-content:focus {
+    border-radius: var(--border-radius);
+    outline: var(--focus-ring-size) solid var(--color-focus);
+}
+
+#chapter-article {
+    padding: var(--space-sm);
+    border-radius: var(--border-radius);
+}
+
+#nxt-prv-container {
+    padding: var(--space-sm);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
 }
 
 @media (min-width: 600px) {

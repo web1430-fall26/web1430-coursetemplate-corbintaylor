@@ -1,4 +1,5 @@
-// Initializes the chapter selection and search.
+// Initializes the chapter selection and search, the preferences, the next/previous navigation, 
+// and the additional details.
 
 import { initBookSelect, handleChapterSelect, handleChapterSearch,
          handlePreferences, handleNext, handlePrev, handleMoreDetails } from './events.js';
