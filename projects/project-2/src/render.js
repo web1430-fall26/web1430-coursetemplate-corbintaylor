@@ -101,6 +101,8 @@ export function showStorageWarning(message) {
 
 export function renderChapterDetails(chapter) {
     // Renders the chapter details to the chapter details content container
+    chapterDetailsContent.textContent = '';
+
     const chapterId = document.createElement('p');
     chapterId.textContent = `Chapter ID: ${chapter.id}`;
 

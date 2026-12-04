@@ -23,6 +23,13 @@
     --color-load: #1d870b;
     --color-error: #8f1414;
     --color-empty: #d1700f;
+    --color-btn: #93a2f8;
+
+    --space-sm: 5px;
+    --space-md: 10px;
+    --space-lg: 15px;
+
+    --border-radius: 3px;
 }
 
 /* Preference styles */
@@ -82,6 +89,23 @@ body {
     padding-right: 5%;
     padding-top: 5%;
     padding-bottom: 5%;
+    font-family: Helvetica;
+}
+
+#chapter-controls {
+    padding: var(--space-sm);
+}
+
+button {
+    border: none;
+    border-radius: var(--border-radius);
+    padding: var(--space-sm);
+    background-color: var(--color-btn);
+    margin: var(--space-sm);
+}
+
+fieldset {
+    padding: var(--space-sm);
 }
 
 @media (min-width: 600px) {

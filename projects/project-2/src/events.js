@@ -199,5 +199,6 @@ export function handleMoreDetails() {
     // Allows the chapter details to be seen when the more details button is clicked
     moreDetailsBtn.addEventListener('click', () => {
         chapterDetailsContent.hidden = !chapterDetailsContent.hidden;
+        moreDetailsBtn.setAttribute('aria-expanded', String(!chapterDetailsContent.hidden));
     });
 }
