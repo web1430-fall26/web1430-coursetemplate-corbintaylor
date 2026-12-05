@@ -7,6 +7,9 @@
 
   const artwork = ref([]);
   const searchQuery = ref('');
+  const errorExists = ref(false);
+
+  const errorMsg = document.getElementById('error-msg');
 
   function handleSearch(query) {
     // Gets the user's query and stores it
@@ -20,7 +23,7 @@
     try {
       // Attempts to fetch the artwork
       const response = await fetch(
-        `https://api.artic.edu/api/v1/artworks/search?q=${query}&limit=1&fields=id,image_id,title,artist_display,date_end,short_description,thumbnail`
+        `https://api.artic.edu/api/v1/artworks/search?q=${query}&limit=30&fields=id,image_id,title,artist_display,date_end,short_description,thumbnail`
       );
 
       // Handles some specific error codes
@@ -39,11 +42,10 @@
         throw new Error(`HTTP error fetching artwork: ${response.status}`);
       }
 
-      console.log(await response.json());
-
-      // Normalize the artwork
-    } catch (error){
-
+      artwork = normalizeArtwork(await response.json());
+    } catch (error) {
+      renderError(error.message);
+      errorExists.value = true;
     } finally {
 
     }
@@ -60,6 +62,11 @@
       alt: artwork.thumbnail.alt_text || 'No alternative text available'
     }));
   }
+
+  function renderError(errorText) {
+    errorMsg.textContent = '';
+    errorMsg.textContent = errorText;
+  }
 </script>
 
 <template>
@@ -70,7 +77,15 @@
 
     <Search 
       @search="handleSearch"/>
-    <Results />
+
+    <div id="status-msg">
+      <p v-if="artwork.length === 0">
+        No artwork was found. Please try a different search.
+      </p>
+      <p id="error-msg" v-if="errorExists"></p>
+    </div>
+      
+    <Results v-if="artwork.length > 0" />
     <Pagination />
   </div>
 </template>
