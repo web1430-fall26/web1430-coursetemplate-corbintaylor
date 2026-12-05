@@ -28,7 +28,7 @@ export const CHAPTER_DETAILS_CONTENT = 'chapter-details-content';
 export const DEFAULTS = {
     theme: 'light',
     fontSize: 'medium',
-    fontFamily: 'Helvetica'
+    fontFamily: 'helvetica'
 }
 export const STORAGE_KEY = 'user-prefs';
 export const STORAGE_WARNING = 'storage-warning';
