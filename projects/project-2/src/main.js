@@ -3,12 +3,9 @@
 
 import { initBookSelect, handleChapterSelect, handleChapterSearch,
          handlePreferences, handleNext, handlePrev, handleMoreDetails } from './events.js';
+import './style.css';
 
 const chapterState = { currentChapter: null };
-
-window.addEventListener('load', () => {
-    import('./style.css');
-});
 
 document.addEventListener('DOMContentLoaded', async () => {
     const books = await initBookSelect();
