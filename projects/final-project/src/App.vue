@@ -2,15 +2,21 @@
   import Results from './components/Results.vue';
   import Search from './components/Search.vue';
   import Preferences from './components/Preferences.vue';
-  import { ref } from 'vue';
+  import Pagination from './components/Pagination.vue';
+  import { ref, computed } from 'vue';
 
   const artwork = ref([]);
   const searchQuery = ref('');
   const loading = ref(false);
   const searchCompleted = ref(false);
   const errorMsg = ref('');
+  const errorExists = ref(false);
+  const page = ref(0);
 
-  const errorMsgElement = document.getElementById('error-msg');
+  const totalPages = computed(() => {
+    // Calculates how many total pages there are
+    return Math.ceil(artwork.value.length / 6);
+  });
 
   function handleSearch(query) {
     // Gets the user's query and stores it
@@ -23,6 +29,7 @@
     if (!query) return;
 
     errorMsg.value = '';
+    errorExists.value = false;
     loading.value = true;
 
     try {
@@ -48,10 +55,11 @@
       }
 
       artwork.value = normalizeArtwork(await response.json());
-      console.log(artwork[0]);
+      console.log(artwork[0].caption);
     } catch (error) {
       errorMsg.value = `An error occurred. Please check your connection and try again. 
                         Error: ${error.message}`;
+      errorExists.value = true;
     } finally {
       loading.value = false; 
       searchCompleted.value = true;
@@ -80,7 +88,7 @@
     <Search @search="handleSearch"/>
 
     <div id="status-msg" aria-live="polite">
-      <p v-if="artwork.length === 0 && searchCompleted">
+      <p v-if="artwork.length === 0 && searchCompleted && !errorExists">
         No artwork was found. Please try a different search.
       </p>
       <p id="error-msg">{{  errorMsg  }}</p>
@@ -89,6 +97,13 @@
       
     <Results 
       v-if="artwork.length > 0"
-      :artwork="artwork" />
+      :artwork="artwork"
+      :page="page" />
+    <Pagination 
+      v-if="artwork.length > 0 && searchCompleted"
+      :page="page"
+      :total-pages="totalPages"
+      @page-next="++page"
+      @page-prev="--page" />
   </div>
 </template>
