@@ -23,6 +23,7 @@
     // Gets the user's query and stores it
     searchQuery.value = query;
     searchCompleted.value = false;
+    page.value = 0;
     fetchArtwork(query);
   }
 
@@ -70,13 +71,13 @@
   function normalizeArtwork(artworkData) {
     // Normalizes each artwork within the response
     return artworkData.data.map(artwork => ({
-      id: artwork.id || 'No ID available',
+      id: artwork?.id || 'No ID available',
       image: `https://www.artic.edu/iiif/2/${artwork.image_id}/full/843,/0/default.jpg` || 'No image available',
       // Uses a specific caption format (requested by the Art Institue of Chicago)
-      caption: `${artwork.artist_display.split(' ')[0]} ${artwork.artist_display.split(' ')[1]}. 
-                ${artwork.title}, ${artwork.date_end}. The Art Institute of Chicago.` 
+      caption: `${artwork?.artist_display.split(' ')[0]} ${artwork?.artist_display.split(' ')[1]}. 
+                ${artwork?.title}, ${artwork?.date_end}. The Art Institute of Chicago.` 
                 || 'No caption available',
-      alt: artwork.thumbnail.alt_text || 'No alternative text available'
+      alt: artwork?.thumbnail?.alt_text || 'No alternative text available'
     }));
   }
 
