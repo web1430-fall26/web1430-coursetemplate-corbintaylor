@@ -26,6 +26,7 @@
   }
 
   async function fetchArtwork(query) {
+    // Fetches and normalizes the artwork. Displays errors if they exist
     if (!query) return;
 
     errorMsg.value = '';
@@ -55,7 +56,6 @@
       }
 
       artwork.value = normalizeArtwork(await response.json());
-      console.log(artwork.value[0].caption);
     } catch (error) {
       errorMsg.value = `An error occurred. Please check your connection and try again. 
                         Error: ${error.message}`;
@@ -66,11 +66,27 @@
     }
   }
 
+  async function fetchImg(imageId) {
+    // Fetches the image with a separate API
+    if (!imageId) return;
+
+    try {
+      const response = await fetch(
+        `https://www.artic.edu/iiif/2/${imageId}/full/843,/0/default.jpg`
+      );
+      
+      return await response.json();
+    } catch (error) {
+      console.error(`Error fetching image for ID ${imageId}:`, error);
+      return null;
+    }
+  }
+
   function normalizeArtwork(artworkData) {
     // Normalizes each artwork within the response
     return artworkData.data.map(artwork => ({
       id: artwork.id || 'No ID available',
-      imageId: artwork.image_id || 'No image ID available',
+      image: await fetchImg(artwork.image_id) || 'No image available',
       // Uses a specific caption format (requested by the Art Institue of Chicago)
       caption: `${artwork.artist_display.split('\n')[0]}. ${artwork.title}, ${artwork.date_end}. 
                 The Art Institute of Chicago.` || 'No caption available',
