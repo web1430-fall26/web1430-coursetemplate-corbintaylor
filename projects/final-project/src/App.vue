@@ -8,12 +8,15 @@
   const artwork = ref([]);
   const searchQuery = ref('');
   const errorExists = ref(false);
+  const loading = ref(false);
+  const searchCompleted = ref(false);
 
   const errorMsg = document.getElementById('error-msg');
 
   function handleSearch(query) {
     // Gets the user's query and stores it
     searchQuery.value = query;
+    searchCompleted.value = false;
     fetchArtwork(query);
   }
 
@@ -21,6 +24,8 @@
     if (!query) return;
 
     try {
+      loading.value = true;
+
       // Attempts to fetch the artwork
       const response = await fetch(
         `https://api.artic.edu/api/v1/artworks/search?q=${query}&limit=30&fields=id,image_id,title,artist_display,date_end,short_description,thumbnail`
@@ -42,12 +47,14 @@
         throw new Error(`HTTP error fetching artwork: ${response.status}`);
       }
 
-      artwork = normalizeArtwork(await response.json());
+      artwork.value = normalizeArtwork(await response.json());
+      console.log(artwork[0]);
     } catch (error) {
       renderError(error.message);
       errorExists.value = true;
     } finally {
-
+      loading.value = false; 
+      searchCompleted.value = true;
     }
   }
 
@@ -75,14 +82,14 @@
 
     <h1>Artwork Query</h1>
 
-    <Search 
-      @search="handleSearch"/>
+    <Search @search="handleSearch"/>
 
     <div id="status-msg">
-      <p v-if="artwork.length === 0">
+      <p v-if="artwork.length === 0 && searchCompleted">
         No artwork was found. Please try a different search.
       </p>
       <p id="error-msg" v-if="errorExists"></p>
+      <p v-if="loading">Loading artwork...</p>
     </div>
       
     <Results v-if="artwork.length > 0" />
