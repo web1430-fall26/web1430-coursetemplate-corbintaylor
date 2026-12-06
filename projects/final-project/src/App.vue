@@ -71,11 +71,7 @@
     if (!imageId) return;
 
     try {
-      const response = await fetch(
-        `https://www.artic.edu/iiif/2/${imageId}/full/843,/0/default.jpg`
-      );
-      
-      return await response.json();
+      return await fetch(`https://www.artic.edu/iiif/2/${imageId}/full/843,/0/default.jpg`);
     } catch (error) {
       console.error(`Error fetching image for ID ${imageId}:`, error);
       return null;

@@ -1,8 +1,10 @@
 <script setup>
-  defineProps({
+  const props = defineProps({
     artwork: Array,
     page: Number
-  })
+  });
+
+  
 </script>
 
 <template>
