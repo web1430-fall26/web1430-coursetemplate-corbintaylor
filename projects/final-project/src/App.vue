@@ -6,6 +6,7 @@
   import { ref, computed } from 'vue';
 
   const artwork = ref([]);
+  const artworkSet = ref([]);
   const searchQuery = ref('');
   const loading = ref(false);
   const searchCompleted = ref(false);
@@ -72,10 +73,29 @@
       id: artwork.id || 'No ID available',
       image: `https://www.artic.edu/iiif/2/${artwork.image_id}/full/843,/0/default.jpg` || 'No image available',
       // Uses a specific caption format (requested by the Art Institue of Chicago)
-      caption: `${artwork.artist_display.split('\n')[0]}. ${artwork.title}, ${artwork.date_end}. 
-                The Art Institute of Chicago.` || 'No caption available',
+      caption: `${artwork.artist_display.split(' ')[0]} ${artwork.artist_display.split(' ')[1]}. 
+                ${artwork.title}, ${artwork.date_end}. The Art Institute of Chicago.` 
+                || 'No caption available',
       alt: artwork.thumbnail.alt_text || 'No alternative text available'
     }));
+  }
+
+  function calculateSet() {
+    // Provides a page's worth of artwork
+    const firstIndex = page * 6;
+    artworkSet.value = artwork.value.slice(firstIndex, firstIndex + 6);
+  }
+
+  function nextPage() {
+    // Increments the page and provides the new set
+    ++page.value;
+    calculateSet();
+  }
+
+  function prevPage() {
+    // Decrements the page and provides the new set
+    --page.value;
+    calculateSet();
   }
 </script>
 
@@ -97,13 +117,12 @@
       
     <Results 
       v-if="artwork.length > 0"
-      :artwork="artwork"
-      :page="page" />
+      :artworkSet="artworkSet" />
     <Pagination 
       v-if="artwork.length > 0 && searchCompleted"
       :page="page"
       :total-pages="totalPages"
-      @page-next="++page"
-      @page-prev="--page" />
+      @page-next="nextPage"
+      @page-prev="prevPage" />
   </div>
 </template>
