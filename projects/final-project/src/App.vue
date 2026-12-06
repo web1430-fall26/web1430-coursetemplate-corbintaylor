@@ -9,7 +9,6 @@
   const loading = ref(false);
   const searchCompleted = ref(false);
   const errorMsg = ref('');
-  const page = ref(0);
 
   const errorMsgElement = document.getElementById('error-msg');
 
@@ -61,7 +60,7 @@
 
   function normalizeArtwork(artworkData) {
     // Normalizes each artwork within the response
-    return artworkData.map(artwork => ({
+    return artworkData.data.map(artwork => ({
       id: artwork.id || 'No ID available',
       imageId: artwork.image_id || 'No image ID available',
       // Uses a specific caption format (requested by the Art Institue of Chicago)
