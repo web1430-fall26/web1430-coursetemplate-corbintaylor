@@ -66,23 +66,11 @@
     }
   }
 
-  async function fetchImg(imageId) {
-    // Fetches the image with a separate API
-    if (!imageId) return;
-
-    try {
-      return await fetch(`https://www.artic.edu/iiif/2/${imageId}/full/843,/0/default.jpg`);
-    } catch (error) {
-      console.error(`Error fetching image for ID ${imageId}:`, error);
-      return null;
-    }
-  }
-
   function normalizeArtwork(artworkData) {
     // Normalizes each artwork within the response
     return artworkData.data.map(artwork => ({
       id: artwork.id || 'No ID available',
-      image: fetchImg(artwork.image_id) || 'No image available',
+      image: `https://www.artic.edu/iiif/2/${artwork.image_id}/full/843,/0/default.jpg` || 'No image available',
       // Uses a specific caption format (requested by the Art Institue of Chicago)
       caption: `${artwork.artist_display.split('\n')[0]}. ${artwork.title}, ${artwork.date_end}. 
                 The Art Institute of Chicago.` || 'No caption available',
