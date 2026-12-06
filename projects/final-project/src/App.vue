@@ -55,7 +55,7 @@
       }
 
       artwork.value = normalizeArtwork(await response.json());
-      console.log(artwork[0].caption);
+      console.log(artwork.value[0].caption);
     } catch (error) {
       errorMsg.value = `An error occurred. Please check your connection and try again. 
                         Error: ${error.message}`;
