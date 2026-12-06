@@ -2,16 +2,16 @@
   import Results from './components/Results.vue';
   import Search from './components/Search.vue';
   import Preferences from './components/Preferences.vue';
-  import Pagination from './components/Pagination.vue';
   import { ref } from 'vue';
 
   const artwork = ref([]);
   const searchQuery = ref('');
-  const errorExists = ref(false);
   const loading = ref(false);
   const searchCompleted = ref(false);
+  const errorMsg = ref('');
+  const page = ref(0);
 
-  const errorMsg = document.getElementById('error-msg');
+  const errorMsgElement = document.getElementById('error-msg');
 
   function handleSearch(query) {
     // Gets the user's query and stores it
@@ -23,9 +23,10 @@
   async function fetchArtwork(query) {
     if (!query) return;
 
-    try {
-      loading.value = true;
+    errorMsg.value = '';
+    loading.value = true;
 
+    try {
       // Attempts to fetch the artwork
       const response = await fetch(
         `https://api.artic.edu/api/v1/artworks/search?q=${query}&limit=30&fields=id,image_id,title,artist_display,date_end,short_description,thumbnail`
@@ -50,8 +51,8 @@
       artwork.value = normalizeArtwork(await response.json());
       console.log(artwork[0]);
     } catch (error) {
-      renderError(error.message);
-      errorExists.value = true;
+      errorMsg.value = `An error occurred. Please check your connection and try again. 
+                        Error: ${error.message}`;
     } finally {
       loading.value = false; 
       searchCompleted.value = true;
@@ -69,11 +70,6 @@
       alt: artwork.thumbnail.alt_text || 'No alternative text available'
     }));
   }
-
-  function renderError(errorText) {
-    errorMsg.textContent = '';
-    errorMsg.textContent = errorText;
-  }
 </script>
 
 <template>
@@ -84,15 +80,16 @@
 
     <Search @search="handleSearch"/>
 
-    <div id="status-msg">
+    <div id="status-msg" aria-live="polite">
       <p v-if="artwork.length === 0 && searchCompleted">
         No artwork was found. Please try a different search.
       </p>
-      <p id="error-msg" v-if="errorExists"></p>
+      <p id="error-msg">{{  errorMsg  }}</p>
       <p v-if="loading">Loading artwork...</p>
     </div>
       
-    <Results v-if="artwork.length > 0" />
-    <Pagination />
+    <Results 
+      v-if="artwork.length > 0"
+      :artwork="artwork" />
   </div>
 </template>
