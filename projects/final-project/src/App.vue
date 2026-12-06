@@ -82,7 +82,7 @@
 
   function calculateSet() {
     // Provides a page's worth of artwork
-    const firstIndex = page * 6;
+    const firstIndex = page.value * 6;
     artworkSet.value = artwork.value.slice(firstIndex, firstIndex + 6);
   }
 
