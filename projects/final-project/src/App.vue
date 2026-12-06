@@ -86,7 +86,7 @@
     // Normalizes each artwork within the response
     return artworkData.data.map(artwork => ({
       id: artwork.id || 'No ID available',
-      image: await fetchImg(artwork.image_id) || 'No image available',
+      image: fetchImg(artwork.image_id) || 'No image available',
       // Uses a specific caption format (requested by the Art Institue of Chicago)
       caption: `${artwork.artist_display.split('\n')[0]}. ${artwork.title}, ${artwork.date_end}. 
                 The Art Institute of Chicago.` || 'No caption available',
