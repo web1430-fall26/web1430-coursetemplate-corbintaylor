@@ -59,6 +59,10 @@ img {
     margin: var(--space-sm);
 }
 
+#art-search {
+    width: 55%;
+}
+
 @media (min-width: 600px) {
     body {
         padding-left: 15%;
