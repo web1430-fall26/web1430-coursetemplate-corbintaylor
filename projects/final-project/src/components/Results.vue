@@ -6,9 +6,9 @@
 
 <template>
   <div id="results" aria-live="polite">
-    <div v-for="artwork in artworkSet" :key="artwork.id">
+    <div class="art-card" v-for="artwork in artworkSet" :key="artwork.id">
       <img :src="artwork.image" :alt="artwork.alt">
-      <p>{{  artwork.caption  }}</p>
+      <p class="caption">{{  artwork.caption  }}</p>
     </div>
   </div>
 </template>

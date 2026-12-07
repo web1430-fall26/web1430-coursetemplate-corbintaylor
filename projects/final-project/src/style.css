@@ -14,6 +14,12 @@
 
     --text-color-light: #ededed;
     --text-color-dark: #202020;
+
+    --space-sm: 5px;
+    --space-md: 10px;
+    --space-lg: 15px;
+
+    --border-radius: 5px;
 }
 
 .theme-light {
@@ -24,4 +30,38 @@
 .theme-dark {
     background-color: var(--bg-color-dark);
     color: var(--text-color-light);
+}
+
+body {
+    padding-left: 5%;
+    padding-right: 5%;
+    padding-top: 5%;
+    padding-bottom: 5%;
+    font-family: Verdana;
+}
+
+#results {
+    display: grid;
+    grid-template-columns: 50% 50%;
+}
+
+.art-card {
+    padding: var(--space-sm);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    margin: var(--space-sm);
+}
+
+.caption {
+    margin: var(--space-sm);
+}
+
+@media (min-width: 600px) {
+    body {
+        padding-left: 15%;
+        padding-right: 15%;
+    }
 }
