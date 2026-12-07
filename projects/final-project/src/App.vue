@@ -58,6 +58,7 @@
       }
 
       artwork.value = normalizeArtwork(await response.json());
+      calculateSet();
     } catch (error) {
       errorMsg.value = `An error occurred. Please check your connection and try again. 
                         Error: ${error.message}`;
