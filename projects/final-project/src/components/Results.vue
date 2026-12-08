@@ -1,4 +1,5 @@
 <script setup>
+  // Renders the provided artwork set from the parent component.
   defineProps({
     artworkSet: Array
   });

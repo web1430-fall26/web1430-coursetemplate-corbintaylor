@@ -1,4 +1,5 @@
 <script setup>
+  // Shows the current page and communicates page updates.
   defineProps({
     page: Number,
     totalPages: Number
@@ -8,7 +9,7 @@
 </script>
 
 <template>
-    <div id="page-control">
+    <div id="page-control" aria-live="polite">
       <p>Page {{  page + 1  }} of {{  totalPages  }}</p>
       <button 
         type="button" 

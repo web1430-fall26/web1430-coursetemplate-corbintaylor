@@ -1,4 +1,6 @@
 <script setup>
+  // Sets up the other components and handles fetch, normalization, and pagination.
+  
   import Results from './components/Results.vue';
   import Search from './components/Search.vue';
   import Preferences from './components/Preferences.vue';

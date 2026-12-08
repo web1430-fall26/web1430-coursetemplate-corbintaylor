@@ -1,4 +1,6 @@
 <script setup> 
+  // Gets the search query and provides it to the parent component for the fetch.
+
   import { ref } from 'vue';
 
   const query = ref('');

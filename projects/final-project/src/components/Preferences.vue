@@ -1,4 +1,6 @@
 <script setup>
+  // Handles the theme selection and saving to localStorage.
+
   import { ref, onMounted } from 'vue';
 
   const STORAGE_KEY = 'theme_pref';
