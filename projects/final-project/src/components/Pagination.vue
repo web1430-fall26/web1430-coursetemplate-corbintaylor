@@ -30,13 +30,11 @@
     <div id="page-control" aria-live="polite">
       <p>Page {{  page + 1  }} of {{  totalPages  }}</p>
       <button 
-        type="button"
         ref="prevBtn" 
         id="prev-btn"
         v-if="page > 0"
         @click="handlePrev">Previous page</button>
       <button 
-        type="button"
         ref="nextBtn" 
         id="next-btn"
         v-if="page < totalPages - 1"
