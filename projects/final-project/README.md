@@ -39,3 +39,7 @@ Artist name. Title, date. The Art Institute of Chicago.
 - Appropriate ARIA labels are in use.
 - Each image has a descriptive alternative text.
 - Inputs have labels.
+
+## AI Usage
+
+AI was used for minor bug fixes and logic issues. 
