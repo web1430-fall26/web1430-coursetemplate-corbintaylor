@@ -104,29 +104,31 @@
 </script>
 
 <template>
-  <div id="app-container">
-    <Preferences />
+  <main>
+    <div id="app-container">
+      <Preferences />
 
-    <h1>Artwork Query</h1>
+      <h1>Artwork Query</h1>
 
-    <Search @search="handleSearch"/>
+      <Search @search="handleSearch"/>
 
-    <div id="status-msg" aria-live="polite">
-      <p v-if="artwork.length === 0 && searchCompleted && !errorExists">
-        No artwork was found. Please try a different search.
-      </p>
-      <p id="error-msg">{{  errorMsg  }}</p>
-      <p v-if="loading">Loading artwork...</p>
-    </div>
+      <div id="status-msg" aria-live="polite">
+        <p v-if="artwork.length === 0 && searchCompleted && !errorExists">
+          No artwork was found. Please try a different search.
+        </p>
+        <p id="error-msg">{{  errorMsg  }}</p>
+        <p v-if="loading">Loading artwork...</p>
+      </div>
       
-    <Results 
-      v-if="artwork.length > 0"
-      :artworkSet="artworkSet" />
-    <Pagination 
-      v-if="artwork.length > 0 && searchCompleted"
-      :page="page"
-      :total-pages="totalPages"
-      @page-next="nextPage"
-      @page-prev="prevPage" />
-  </div>
+      <Results 
+        v-if="artwork.length > 0"
+        :artworkSet="artworkSet" />
+      <Pagination 
+        v-if="artwork.length > 0 && searchCompleted"
+        :page="page"
+        :total-pages="totalPages"
+        @page-next="nextPage"
+        @page-prev="prevPage" />
+    </div>
+  </main>
 </template>
