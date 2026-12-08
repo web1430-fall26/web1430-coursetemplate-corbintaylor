@@ -16,9 +16,6 @@
   const errorExists = ref(false);
   const page = ref(0);
 
-  const prevBtn = document.getElementById('prev-btn');
-  const nextBtn = document.getElementById('next-btn');
-
   const totalPages = computed(() => {
     // Calculates how many total pages there are
     return Math.ceil(artwork.value.length / 6);
@@ -96,14 +93,12 @@
   function nextPage() {
     // Increments the page and provides the new set
     ++page.value;
-    nextBtn.focus();
     calculateSet();
   }
 
   function prevPage() {
     // Decrements the page and provides the new set
     --page.value;
-    prevBtn.focus();
     calculateSet();
   }
 </script>

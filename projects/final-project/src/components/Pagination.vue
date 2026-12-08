@@ -5,7 +5,20 @@
     totalPages: Number
   });
 
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+
   const emits = defineEmits(['page-next', 'page-prev']);
+
+  function handlePrev() {
+    emits('page-prev');
+    prevBtn.focus();
+  }
+
+  function handleNext() {
+    emits('page-next');
+    nextBtn.focus();
+  }
 </script>
 
 <template>
@@ -15,11 +28,11 @@
         type="button" 
         id="prev-btn"
         v-if="page > 0"
-        @click="emits('page-prev')">Previous page</button>
+        @click="handlePrev">Previous page</button>
       <button 
         type="button" 
         id="next-btn"
         v-if="page < totalPages - 1"
-        @click="emits('page-next')">Next page</button>
+        @click="handleNext">Next page</button>
     </div>
 </template>
