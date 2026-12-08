@@ -14,4 +14,4 @@ The code is written using Vue, so there is a main parent component called `App.v
 
 ## Lighthouse Score
 
-I got . To get these scores, I added a main landmark, a meta description, and ensured that there were no errors in the console. The app also doesn't load very much initially, increasing performance. 
+My app received a score of 100 in all categories. To get these scores, I added a main landmark, a meta description, and ensured that there were no errors in the console. The app also doesn't load very much initially, increasing performance. 

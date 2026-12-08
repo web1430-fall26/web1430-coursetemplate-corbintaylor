@@ -6,7 +6,7 @@
 </script>
 
 <template>
-  <div id="results" aria-live="polite">
+  <div id="results" aria-live="polite" tabindex="0">
     <div class="art-card" v-for="artwork in artworkSet" :key="artwork.id">
       <img :src="artwork.image" :alt="artwork.alt">
       <p class="caption">{{  artwork.caption  }}</p>

@@ -90,6 +90,15 @@ button:active {
     align-items: center;
 }
 
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
 @media (min-width: 600px) {
     body {
         padding-left: 15%;
