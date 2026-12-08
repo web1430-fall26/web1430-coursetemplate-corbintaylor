@@ -40,6 +40,10 @@ Artist name. Title, date. The Art Institute of Chicago.
 - Each image has a descriptive alternative text.
 - Inputs have labels.
 
+## Screen Reader Test
+
+The page on Canvas for the steps was disabled. However, a screen reader can be used to successfully navigate the page. 
+
 ## AI Usage
 
 AI was used for minor bug fixes and logic issues. 
