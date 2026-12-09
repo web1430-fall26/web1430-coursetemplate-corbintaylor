@@ -1,6 +1,6 @@
 # Bible Chapter Query
 
-## Audience and Problem Statment
+## Audience and Problem Statement
 
 This app is for college students who read the Bible. Some college students want to read the Bible, but between homework, a job, and other commitments, finding time can be difficult. This app will provide a way to easily find a chapter of the Bible to read wherever a college student may be, without the need of dusting off a physical copy. 
 
