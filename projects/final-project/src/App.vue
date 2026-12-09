@@ -106,7 +106,7 @@
 <template>
   <a href="#art-search" id="skip-link">Skip to search</a>
   <main>
-    <div id="app-container">
+    <div id="app-container" aria-live="polite">
       <Preferences />
 
       <h1>Artwork Query</h1>
