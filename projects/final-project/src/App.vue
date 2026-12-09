@@ -40,7 +40,7 @@
     try {
       // Attempts to fetch the artwork
       const response = await fetch(
-        `https://api.artic.edu/api/v1/artworks/search?q=${query}&limit=30&fields=id,image_id,title,artist_display,date_end,short_description,thumbnail`
+        `https://api.artic.edu/api/v1/artworks/search?q=${query}&limit=30&fields=id,image_id,title,artist_display,date_end,thumbnail`
       );
 
       // Handles some specific error codes
@@ -75,11 +75,10 @@
     // Normalizes each artwork within the response
     return artworkData.data.map(artwork => ({
       id: artwork?.id || 'No ID available',
-      image: `https://www.artic.edu/iiif/2/${artwork.image_id}/full/843,/0/default.jpg` || 'No image available',
+      image: `https://www.artic.edu/iiif/2/${artwork.image_id}/full/843,/0/default.jpg` || null,
       // Uses a specific caption format (requested by the Art Institue of Chicago)
-      caption: `${artwork?.artist_display.split(' ')[0]} ${artwork?.artist_display.split(' ')[1]}. 
-                ${artwork?.title}, ${artwork?.date_end}. The Art Institute of Chicago.` 
-                || 'No caption available',
+      caption: `${artwork?.artist_display.split('\n')[0] ?? 'No artist listed'}. ${artwork?.title}, ${artwork?.date_end}. 
+                The Art Institute of Chicago.` || 'No caption available',
       alt: artwork?.thumbnail?.alt_text || 'No alternative text available'
     }));
   }

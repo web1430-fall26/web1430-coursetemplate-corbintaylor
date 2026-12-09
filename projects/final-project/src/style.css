@@ -23,6 +23,18 @@
     --space-lg: 15px;
 
     --border-radius: 5px;
+
+    --padding-mobile: 5%;
+    --padding-desktop: 15%;
+
+    --font-family: Verdana;
+
+    --grid-columns: 50%;
+
+    --max-width: 100%;
+    --search-width: 75%;
+
+    --hover-effect: underline;
 }
 
 .theme-light {
@@ -36,16 +48,16 @@
 }
 
 body {
-    padding-left: 5%;
-    padding-right: 5%;
-    padding-top: 5%;
-    padding-bottom: 5%;
-    font-family: Verdana;
+    padding-left: var(--padding-mobile);
+    padding-right: var(--padding-mobile);
+    padding-top: var(--padding-mobile);
+    padding-bottom: var(--padding-mobile);
+    font-family: var(--font-family);
 }
 
 #results {
     display: grid;
-    grid-template-columns: 50% 50%;
+    grid-template-columns: var(--grid-columns) var(--grid-columns);
 }
 
 .art-card {
@@ -53,7 +65,7 @@ body {
 }
 
 img {
-    max-width: 100%;
+    max-width: var(--max-width);
     height: auto;
     margin: var(--space-sm);
 }
@@ -63,7 +75,7 @@ img {
 }
 
 #art-search {
-    width: 75%;
+    width: var(--search-width);
 }
 
 #search-container {
@@ -96,13 +108,13 @@ a {
 }
 
 a:hover {
-    text-decoration: underline;
+    text-decoration: var(--hover-effect);
 }
 
 @media (min-width: 600px) {
     body {
-        padding-left: 15%;
-        padding-right: 15%;
+        padding-left: var(--padding-desktop);
+        padding-right: var(--padding-desktop);
     }
 
     #search-container {

@@ -21,6 +21,15 @@ Pagination:
 1. After searching for artwork, the results are automatically organized into pages. Each page has six pieces of art with captions.
 2. Below the loaded artwork, "Next page" and "Previous page" buttons are displayed. Click "Next page" to load the next page of artwork. Click "Previous page" to load the previous page of artwork. 
 
+Developer commands:
+1. `npm install`: installs the necessary JavaScript code packages for the project.
+2. `npm run dev`: creates a development server using Vite. Note: The API rejects requests made from within the development server.
+3. `npm run build`: creates an optimized version of the app using Vite. These files can be deployed. Note: make sure to remove the `/`s within the `src` and `link` attributes of the `<script>` and `<link>` elements in `index.html`. An example of what these elements should look like is shown below:
+```
+<script type="module" crossorigin src="assets/index-B9Ga3l1Q.js"></script>
+<link rel="stylesheet" crossorigin href="assets/index-BdOqk_yQ.css">
+```
+
 ## API Source and Attribution
 
 Endpoint for artwork information: `https://api.artic.edu/api/v1`
@@ -43,6 +52,12 @@ Artist name. Title, date. The Art Institute of Chicago.
 ## Screen Reader Test
 
 The page on Canvas for the steps was disabled. However, a screen reader can be used to successfully navigate the page. 
+
+## Limitations
+
+- This app currently requests 30 pieces of artwork. This number could be increased or changed in future development.
+- Only one preference (theme) is stored in `localStorage`. The functions would have to be adjusted to handle more preferences.
+- The data for the API can be somewhat inconsistent, especially for the artist and image. Future development would require a more robust extraction method for the artist. Currently, the artist is extracted from the `artist_display` attribute based on a `\n` character, but due to varying formats for the `artist_display` attribute, that method may or may not yield the artist. 
 
 ## AI Usage
 
